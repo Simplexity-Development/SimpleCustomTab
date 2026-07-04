@@ -1,6 +1,8 @@
 # included placeholders are <displayname> and <username> for the user's display name and username
-header: "<red>Header"
-footer: "<gradient:red:blue>-=-=-=-=-=-=-=-=-=-</gradient>"
+header:
+  - "<red>Header"
+footer:
+  - "<gradient:red:blue>-=-=-=-=-=-=-=-=-=-</gradient>"
 player: "<papi:luckperms_prefix> <papi:player_displayname>"
 update-ticks: 20
 sort-users:

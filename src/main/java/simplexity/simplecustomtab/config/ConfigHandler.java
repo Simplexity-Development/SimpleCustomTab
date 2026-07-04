@@ -9,6 +9,7 @@ import simplexity.simplecustomtab.objects.TabFormat;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.List;
 import java.util.logging.Logger;
 
 public class ConfigHandler {
@@ -22,19 +23,20 @@ public class ConfigHandler {
         return instance;
     }
     private final Logger logger = SimpleCustomTab.getInstance().getLogger();
-    private String header, footer, playerString;
+    private String playerString;
     private boolean animated, sortUsers, permissionFormatting;
     private int delayInTicks, updateTicks;
     private ArrayList<String> animatedHeader = new ArrayList<>();
     private ArrayList<String> animatedFooter = new ArrayList<>();
+    private List<String> header, footer;
     private final HashMap<Permission, Integer> sortOrder = new HashMap<>();
     private final HashSet<TabFormat> tabFormats = new HashSet<>();
 
     public void loadConfig() {
         SimpleCustomTab.getInstance().reloadConfig();
         FileConfiguration config =  SimpleCustomTab.getInstance().getConfig();
-        header = config.getString("header", "<red>Header");
-        footer = config.getString("footer", "<gradient:red:gold>-=-=-=-=-=-=-=-=-=-</gradient>");
+        header = getStringOrList(config, "header", "<red>Header");
+        footer = getStringOrList(config, "footer", "<gradient:red:gold>-=-=-=-=-=-=-=-=-=-</gradient>");
         playerString = config.getString("player", "<papi:luckperms_prefix> <papi:player_displayname>");
         animated = config.getBoolean("animated.enabled", false);
         delayInTicks = config.getInt("animated.delay", 5);
@@ -49,6 +51,13 @@ public class ConfigHandler {
 
     private ArrayList<String> populateStringArrayLists(FileConfiguration config, String path) {
         return (ArrayList<String>) config.getStringList(path);
+    }
+
+    private List<String> getStringOrList(FileConfiguration config, String path, String defaultValue) {
+        List<String> list = config.getStringList(path);
+        if (!list.isEmpty()) return list;
+        String value = config.getString(path, defaultValue);
+        return List.of(value != null ? value : defaultValue);
     }
 
     private void populateSortOrder(FileConfiguration config) {
@@ -102,10 +111,10 @@ public class ConfigHandler {
     }
 
 
-    public String getHeader() {
+    public List<String> getHeader() {
         return header;
     }
-    public String getFooter() {
+    public List<String> getFooter() {
         return footer;
     }
     public String getPlayerString() {

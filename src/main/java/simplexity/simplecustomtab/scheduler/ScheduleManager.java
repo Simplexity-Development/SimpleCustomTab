@@ -50,8 +50,8 @@ public class ScheduleManager {
             currentHeader = ConfigHandler.getInstance().getAnimatedHeader().get(currentHeaderFrame);
             currentFooter = ConfigHandler.getInstance().getAnimatedFooter().get(currentFooterFrame);
         } else {
-            currentHeader = ConfigHandler.getInstance().getHeader();
-            currentFooter = ConfigHandler.getInstance().getFooter();
+            currentHeader = String.join("<newline>", ConfigHandler.getInstance().getHeader());
+            currentFooter = String.join("<newline>", ConfigHandler.getInstance().getFooter());
         }
         UpdateTabList.updateHeader(currentHeader);
         UpdateTabList.updateFooter(currentFooter);
