@@ -1,4 +1,5 @@
 # included placeholders are <displayname> and <username> for the user's display name and username
+# use <player-skull> to see their head
 header:
   - "<red>Header"
 footer:

@@ -39,6 +39,7 @@ public class ParseUtils {
     public static TagResolver defaultTags(@NotNull Player player) {
         return TagResolver.resolver(
                 Placeholder.component("displayname", player.displayName()),
-                Placeholder.unparsed("username", player.getName()));
+                Placeholder.unparsed("username", player.getName()),
+                Placeholder.parsed("player-skull", "<head:" + player.getName() + ">"));
     }
 }
